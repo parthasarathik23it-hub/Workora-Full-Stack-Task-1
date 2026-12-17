@@ -1,0 +1,47 @@
+# Sample requests for the Quick Notes API.
+# In VS Code, install the "REST Client" extension and click "Send Request" above a request.
+# Postman and Thunder Client work too: copy the method, address, headers and body.
+
+@base = http://localhost:3000
+
+### Health check
+GET {{base}}/api/health
+
+### Every note, newest first
+GET {{base}}/api/notes
+
+### Add a note
+POST {{base}}/api/notes
+Content-Type: application/json
+
+{ "text": "Call the plumber at 5" }
+
+### A note with line breaks and HTML: it should show as plain text on the page
+POST {{base}}/api/notes
+Content-Type: application/json
+
+{ "text": "Shopping:\n- rice\n- <b>not bold</b>" }
+
+### Only spaces: should be refused with 400
+POST {{base}}/api/notes
+Content-Type: application/json
+
+{ "text": "   " }
+
+### Broken JSON: should be refused with 400
+POST {{base}}/api/notes
+Content-Type: application/json
+
+{ "text": oops }
+
+### Edit a note: paste a real id from the list in place of PASTE-AN-ID
+PATCH {{base}}/api/notes/PASTE-AN-ID
+Content-Type: application/json
+
+{ "text": "Call the plumber at 6" }
+
+### Delete a note: paste a real id from the list in place of PASTE-AN-ID
+DELETE {{base}}/api/notes/PASTE-AN-ID
+
+### An id that does not exist: should answer 404
+DELETE {{base}}/api/notes/no-such-note
