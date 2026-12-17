@@ -6,7 +6,8 @@ A small notes app: an Express API that keeps notes in a JSON file, and a page th
 
 **Built for:** Workora Full Stack Development, Task 1 (Quick Note Application)
 
-![Screenshot of the app](screenshot.png)
+<img width="1750" height="736" alt="image" src="https://github.com/user-attachments/assets/9860a585-40b7-4de5-a4e3-4528efc7c66a" />
+
 
 ## What it does
 
